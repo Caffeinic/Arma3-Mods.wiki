@@ -64,6 +64,11 @@ comment
 |  +  | 符号保持    | +a |
 |  -  | 符号反転   | -a |
 
+`( )`を使って優先順位を明示する. 式の評価において`* / %`は 二項演算子`+ -`より優先順位が高い.
+```
+num = 5 * 0 + 1; // 1
+num = 5 * (0 + 1); // 5
+```
 ## 制御構文
 
 [条件分岐](https://community.bistudio.com/wiki/Control_Structures)は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. 
@@ -112,6 +117,14 @@ command parameter; // 1つの引数に対応したコマンドの呼び出し
 parameter1 command parameter2; // 2つの引数に対応したコマンドの呼び出し
 ```
 
+はじめにHello, worldで用いた`hint`はコマンドであり, 文字列を画面に[出力](https://community.bistudio.com/wiki/hint)する.
+```
+message = "Howdy";
+hint message; // Howdy と出力する
+// 数値など文字列以外を出力する場合, strコマンドを用いて文字列に変換する必要がある
+hint (str 100); 
+```
+
 ## 関数
 
 関数の宣言は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. コマンドとは区別する. 
@@ -126,7 +139,28 @@ function = {
 call function;
 ```
 
-引数を伴って呼び出すには以下のようにする. `argument`は引数であり, しばしば配列で複数の値を渡す.
+引数を伴って呼び出すには以下のようにする. `argument`は引数とする変数の識別子である.
 ```
 argument call function;
+```
+
+渡された引数は以下のように受け取る. `_this`とは[魔法変数](https://community.bistudio.com/wiki/Magic_Variables)の1つで, 暗黙のうちに宣言される変数である.
+```
+function = {
+    argument = _this;
+};
+```
+
+複数の引数を渡すときは配列を使う. 
+```
+[arg0, arg1, arg2] call function;
+```
+
+`select`コマンドを用いて配列の要素を取り出し, 複数の引数を受け取る.
+```
+function = {
+    arg0 = _this select 0;
+    arg1 = _this select 1;
+    arg2 = _this select 2;
+};
 ```
