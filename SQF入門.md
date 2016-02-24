@@ -6,7 +6,7 @@ hint "Hello, world!";
 
 ## 基本構文
 
-変数の宣言は以下のとおりである. この場合の`foo`は[識別子](https://community.bistudio.com/wiki/Identifier)である. 
+[変数](https://community.bistudio.com/wiki/Variables)の宣言は以下のとおりである. この場合の`foo`は[識別子](https://community.bistudio.com/wiki/Identifier)である. 
 識別子は英数字とアンダースコア(_)から構成され, 数字から始めることはできない.
 また大文字・小文字は区別されない. 
 文(Statement)の区切りを`;`で指定する.
@@ -103,11 +103,30 @@ else {
 |  \|\|  | または   | a == b \|\| a == c |
 |  !   | 否定 | !(a == b) |
 
+## コマンド
+
+コマンドとは定義済みの処理のまとまりである. 関数に似ているが, SQF文法上区別される. 以下のように呼び出して使用する. 
+ここでの`command`はコマンドの識別子であり, `parameter`は引数を示す. 
+```
+command parameter; // 1つの引数に対応したコマンドの呼び出し
+parameter1 command parameter2; // 2つの引数に対応したコマンドの呼び出し
+```
+
 ## 関数
 
-関数の宣言は以下のとおりである. 
+関数の宣言は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. コマンドとは区別する. 
 ```
 function = {
 	
 };
+```
+
+関数の呼び出しは以下のようにする. `call`はコマンドである. `function`は関数の識別子である.
+``` 
+call function;
+```
+
+引数を伴って呼び出すには以下のようにする. `argument`は引数であり, しばしば配列で複数の値を渡す.
+```
+argument call function;
 ```
