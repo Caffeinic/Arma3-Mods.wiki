@@ -265,7 +265,7 @@ _ref = _array;
 _ref deleteAt 0; // _refは_arrayを参照する
 _array; // [1, 2]
 ```
-配列の結合・和集合(Union)には 2項演算子 `+` を用いる.
+配列の和集合(Union)には 2項演算子 `+` を用いる.
 ```
 [0, 2, 4] + [1, 3, 5]; // [0, 1, 2, 3, 4, 5];
 ```
@@ -277,5 +277,5 @@ _array; // [1, 2]
 
 配列の積集合(Intersect)には `arrayIntersect` [コマンド](https://community.bistudio.com/wiki/arrayIntersect)を用いる.
 ```
-[0, 1, 2, 3] - [2, 3, 4]; // [2, 3]
+[0, 1, 2, 3] arrayIntersect [2, 3, 4]; // [2, 3]
 ```
