@@ -221,3 +221,17 @@ function = {
     _localVariable = 0;
 };
 ```
+
+## 文字列操作
+
+文字列を連結するとき 2項演算子 `+`が使える.
+```
+"hello" + "World" // helloWorld
+```
+
+配列の要素から連結文字列を構成するときは `joinString`[コマンド](https://community.bistudio.com/wiki/joinString)が適している.
+```
+["i", "can", "has", "cheezburger"] joinString " "; // i can has cheezburger
+["i", "can", "has", "cheezburger"] joinString "-"; // i-can-has-cheezburger
+```
+
