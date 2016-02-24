@@ -250,6 +250,21 @@ format ["welcome to %1, %2!", "my server", "john"]; // welcome to my server, joh
 { systemChat _x; } forEach ["eins", "zwei", "drei"];
 ```
 
+単なる変数のコピーでは配列をコピーすることはできない. 配列は常に参照渡しである. 配列をコピーするには 単項演算子`+`を用いる. 
+```
+_array = [0, 1, 2];
+
+// 配列のコピー
+_copy = +_array;
+_copy deleteAt 0;
+_copy; // [1, 2]
+_array; // [0, 1, 2]
+
+// 変数のコピー (参照渡し)
+_ref = _array;
+_ref deleteAt 0; // _refは_arrayを参照する
+_array; // [1, 2]
+```
 配列の結合・和集合(Union)には 2項演算子 `+` を用いる.
 ```
 [0, 2, 4] + [1, 3, 5]; // [0, 1, 2, 3, 4, 5];
