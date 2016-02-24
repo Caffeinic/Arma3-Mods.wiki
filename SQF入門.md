@@ -250,6 +250,15 @@ format ["welcome to %1, %2!", "my server", "john"]; // welcome to my server, joh
 { systemChat _x; } forEach ["eins", "zwei", "drei"];
 ```
 
+N番目の要素を取得するには `select`コマンドを用いる. 添字は 0 から始まる.
+```
+_array = [10, 20, 30, 40];
+_array select 0; // 10
+_array select 1; // 20
+_array select 2; // 30
+_array select 3; // 40
+``
+
 単なる変数のコピーでは配列をコピーすることはできない. 配列は常に参照渡しである. 配列をコピーするには 単項演算子`+`を用いる. 
 ```
 _array = [0, 1, 2];
@@ -278,4 +287,24 @@ _array; // [1, 2]
 配列の積集合(Intersect)には `arrayIntersect` [コマンド](https://community.bistudio.com/wiki/arrayIntersect)を用いる.
 ```
 [0, 1, 2, 3] arrayIntersect [2, 3, 4]; // [2, 3]
+```
+
+配列の後ろに要素を追加するには `pushBack` [コマンド](https://community.bistudio.com/wiki/pushBack) を用いる.
+```
+_array = [10, 20];
+_array pushBack 30;
+_array; // [10, 20, 30];
+```
+
+ある要素を削除するには `find` [コマンド](https://community.bistudio.com/wiki/find), `deleteAt` [コマンド](https://community.bistudio.com/wiki/deleteAt)を用いる. 
+```
+_array = [10, 20, 30, 40];
+_removal = 30; // 削除する値
+_index = _array find _removal;
+if (_index != -1) then {
+    _array deleteAt _index;
+}
+else {
+    // 削除する値が見つからない
+};
 ```
