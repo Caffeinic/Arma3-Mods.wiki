@@ -5,7 +5,6 @@ hint "Hello, world!";
 ```
 
 ## 基本構文
--------
 
 変数の宣言は以下のとおりである. この場合の`foo`は[識別子](https://community.bistudio.com/wiki/Identifier)である. 
 識別子は英数字とアンダースコア(_)から構成され, 数字から始めることはできない.
@@ -48,7 +47,6 @@ comment
 ```
 
 ## 制御構文
-------
 
 [条件分岐](https://community.bistudio.com/wiki/Control_Structures)は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. 
 この場合, 変数`condition`が`1`ならば, then ブロックを実行する. `==`は等価を表す比較演算子である. 
@@ -88,7 +86,7 @@ else {
 |  !   | 否定 | !(a == b) |
 
 ## 関数
-------
+
 関数の宣言は以下のとおりである. 
 ```
 function = {
