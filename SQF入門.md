@@ -45,6 +45,7 @@ a very long
 comment
 */
 ```
+------
 
 [条件分岐](https://community.bistudio.com/wiki/Control_Structures)は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. 
 この場合, 変数`condition`が`1`ならば, then ブロックを実行する. `==`は等価を表す比較演算子である. 
@@ -83,6 +84,7 @@ else {
 |  \|\|  | または   | a == b \|\| a == c |
 |  !   | 否定 | !(a == b) |
 
+------
 関数の宣言は以下のとおりである. 
 ```
 function = {
