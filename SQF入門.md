@@ -181,3 +181,20 @@ function = {
     argC = _this select 2;
 };
 ```
+
+関数の戻り値は最後に評価された式で決まる. 例えばこの`double`関数は, 引数を倍した値を返す.
+```
+double = {
+    _this * 2;
+};
+
+result = 100 call double; // 200
+```
+
+このような記述でも同様である.
+```
+double = {
+    result = _this * 2;
+    result;
+};
+```
