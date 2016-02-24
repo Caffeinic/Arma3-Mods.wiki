@@ -306,6 +306,7 @@ _removal = 30; // 削除する値
 _index = _array find _removal;
 if (_index != -1) then {
     _array deleteAt _index;
+    _array; // [10, 20, 40]
 }
 else {
     // 削除する値が見つからない
