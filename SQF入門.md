@@ -319,3 +319,12 @@ _array = [10, 20, 30, 40];
 reverse _array;
 _array; // [40, 30, 20, 10];
 ```
+
+------
+~~筆者が力尽きました.~~
+
+より詳しい仕様は[本家](https://community.bistudio.com/wiki/Scripting_Commands_by_Functionality)を参照されたい.
+
+> TODO (2016 02 24)
+> Event Handlers
+> Multiplayer Entity Locality
