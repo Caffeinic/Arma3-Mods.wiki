@@ -121,6 +121,10 @@ while {CONDITION} do {
 for [{i = 0}, {i < 10}, {i = i + 1}] do {
     
 };
+
+for "i" from 0 to 9 do {
+
+};
 ```
 
 ## コマンド
