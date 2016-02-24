@@ -1,5 +1,4 @@
 
-こんにちは.
 ```
 hint "Hello, world!";
 ```
@@ -14,7 +13,7 @@ hint "Hello, world!";
 foo = 0;
 ```
 
-データ型は主に以下の4つである.
+主なデータ型は以下の4つである. 
 
 - 数字 (Number)
 - 文字列 (String)
@@ -117,7 +116,8 @@ command parameter; // 1つの引数に対応したコマンドの呼び出し
 parameter1 command parameter2; // 2つの引数に対応したコマンドの呼び出し
 ```
 
-はじめにHello, worldで用いた`hint`はコマンドであり, 文字列を画面に[出力](https://community.bistudio.com/wiki/hint)する.
+はじめのHello, worldで使用した`hint`は実はコマンドであり, 文字列を画面に[出力](https://community.bistudio.com/wiki/hint)する.
+
 ```
 message = "Howdy";
 hint message; // Howdy と出力する
@@ -130,7 +130,7 @@ hint (str 100);
 関数の宣言は以下のとおりである. `{`と`}`で囲まれた部分(ブロック)に処理内容を記述する. コマンドとは区別する. 
 ```
 function = {
-	
+
 };
 ```
 
@@ -153,14 +153,14 @@ function = {
 
 複数の引数を渡すときは配列を使う. 
 ```
-[arg0, arg1, arg2] call function;
+[argA, argB, argC] call function;
 ```
 
 `select`コマンドを用いて配列の要素を取り出し, 複数の引数を受け取る.
 ```
 function = {
-    arg0 = _this select 0;
-    arg1 = _this select 1;
-    arg2 = _this select 2;
+    argA= _this select 0;
+    argB= _this select 1;
+    argC= _this select 2;
 };
 ```
