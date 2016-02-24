@@ -107,6 +107,22 @@ else {
 |  \|\|  | または   | a == b \|\| a == c |
 |  !   | 否定 | !(a == b) |
 
+[繰り返し](https://community.bistudio.com/wiki/Control_Structures)を実現するには `while` `do` を用いる. `CONDITION`には条件式が入る.
+```
+while {CONDITION} do {
+    
+};
+
+```
+
+`for` `do`による繰り返しも存在する.
+```
+// for [BEGIN, CONDITION, STEP] do { };
+for [{i = 0}, {i < 10}, {i = i + 1}] do {
+    
+};
+```
+
 ## コマンド
 
 コマンドとは定義済みの処理のまとまりである. 関数に似ているが, SQF文法上区別される. 以下のように呼び出して使用する. 
@@ -117,6 +133,7 @@ parameter1 command parameter2; // 2つの引数に対応したコマンドの呼
 ```
 
 はじめのHello, worldで使用した`hint`は実はコマンドであり, 文字列を画面に[出力](https://community.bistudio.com/wiki/hint)する.
+この他にも`systemChat`などの出力コマンドが存在する.
 
 ```
 message = "Howdy";
@@ -159,8 +176,8 @@ function = {
 `select`コマンドを用いて配列の要素を取り出し, 複数の引数を受け取る.
 ```
 function = {
-    argA= _this select 0;
-    argB= _this select 1;
-    argC= _this select 2;
+    argA = _this select 0;
+    argB = _this select 1;
+    argC = _this select 2;
 };
 ```
