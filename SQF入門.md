@@ -235,6 +235,11 @@ function = {
 ["i", "can", "has", "cheezburger"] joinString "-"; // i-can-has-cheezburger
 ```
 
+文字列をフォーマットするには, `format`[コマンド](https://community.bistudio.com/wiki/format)を使う.
+```
+format ["welcome to %1, %2!", "my server", "john"]; // welcome to my server, john!
+```
+
 ## 配列操作
 
 要素を数え上げる・列挙するには `forEach`が適している. `_x`は[魔法変数](https://community.bistudio.com/wiki/Magic_Variables)であり, 各要素を表す.
@@ -244,4 +249,3 @@ function = {
 // drei
 { systemChat _x; } forEach ["eins", "zwei", "drei"];
 ```
-
