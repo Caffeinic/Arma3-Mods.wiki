@@ -311,3 +311,10 @@ else {
     // 削除する値が見つからない
 };
 ```
+
+要素を逆順にするには `reverse` [コマンド](https://community.bistudio.com/wiki/reverse)を用いる.
+```
+_array = [10, 20, 30, 40];
+reverse _array;
+_array; // [40, 30, 20, 10];
+```
