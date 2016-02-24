@@ -249,3 +249,18 @@ format ["welcome to %1, %2!", "my server", "john"]; // welcome to my server, joh
 // drei
 { systemChat _x; } forEach ["eins", "zwei", "drei"];
 ```
+
+配列の結合・和集合(Union)には 2項演算子 `+` を用いる.
+```
+[0, 2, 4] + [1, 3, 5]; // [0, 1, 2, 3, 4, 5];
+```
+
+配列の差集合(Subtract)には 2項演算子 `-` を用いる.
+```
+[0, 1, 2, 3] - [2, 3, 4]; // [0, 1]
+```
+
+配列の積集合(Intersect)には `arrayIntersect` [コマンド](https://community.bistudio.com/wiki/arrayIntersect)を用いる.
+```
+[0, 1, 2, 3] - [2, 3, 4]; // [2, 3]
+```
