@@ -13,7 +13,7 @@ hint "Hello, world!";
 foo = 0;
 ```
 
-主なデータ型は以下の4つである. 
+主な[データ型](https://community.bistudio.com/wiki/Data_Types)は以下の4つである. 
 
 - 数字 (Number)
 - 文字列 (String)
