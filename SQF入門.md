@@ -285,11 +285,13 @@ _array; // [1, 2]
 ```
 
 配列の積集合(Intersect)には `arrayIntersect` [コマンド](https://community.bistudio.com/wiki/arrayIntersect)を用いる.
+
 ```
 [0, 1, 2, 3] arrayIntersect [2, 3, 4]; // [2, 3]
 ```
 
 配列の後ろに要素を追加するには `pushBack` [コマンド](https://community.bistudio.com/wiki/pushBack) を用いる.
+
 ```
 _array = [10, 20];
 _array pushBack 30;
@@ -297,6 +299,7 @@ _array; // [10, 20, 30];
 ```
 
 ある要素を削除するには `find` [コマンド](https://community.bistudio.com/wiki/find), `deleteAt` [コマンド](https://community.bistudio.com/wiki/deleteAt)を用いる. 
+
 ```
 _array = [10, 20, 30, 40];
 _removal = 30; // 削除する値
