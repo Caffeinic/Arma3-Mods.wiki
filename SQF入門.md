@@ -326,24 +326,49 @@ SQFはローカル変数のキャプチャ機能を持たないので, クロー
 ```
 // クロージャを作成する関数
 make = {
-	[[0], {
-		private ["_env", "_v"];
-		_env = _this select 0;
-		_v = (_env select 0) + 1;
-		_env set [0, _v];
-		_v;
-	}];
+    [[0], {
+        _this set [0, (_this select 0) + 1];
+        _this;
+    }];
 };
 
 // クロージャを呼び出す関数
 delegate = {
-	[_this select 0] call (_this select 1);
+    (_this select 0) call (_this select 1);
 };
 
 _closure = call make; // クロージャを作成
 _closure call delegate; // 1
 _closure call delegate; // 2
 _closure call delegate; // 3
+
+```
+
+より汎用性を持たせるなら
+```
+make = {
+    [[0], {
+        private ["_env", "_v", "_arg"];
+        _env = _this select 0;
+        _arg = _this select 1;
+        _v = (_env select 0) + 1 + _arg;
+        _env set [0, _v];
+        _v;
+    }];
+};
+
+delegate = {
+	private ["_closure", "_argument"];
+	_closure = _this select 0;
+	_argument = _this select 1;
+	[_closure select 0, _argument] call (_closure select 1);
+};
+
+_closure = call make;
+[_closure, 0] call delegate; // 1
+[_closure, 0] call delegate; // 2
+[_closure, 1] call delegate; // 4
+[_closure, -1] call delegate; // 4
 
 ```
 
