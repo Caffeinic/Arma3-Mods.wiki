@@ -250,13 +250,20 @@ format ["welcome to %1, %2!", "my server", "john"]; // welcome to my server, joh
 { systemChat _x; } forEach ["eins", "zwei", "drei"];
 ```
 
-N番目の要素を取得するには `select`コマンドを用いる. 添字は 0 から始まる.
+配列の要素を取得するには `select`コマンドを用いる. 添字は 0 から始まる.
 ```
 _array = [10, 20, 30, 40];
 _array select 0; // 10
 _array select 1; // 20
 _array select 2; // 30
 _array select 3; // 40
+```
+
+配列の要素を書き換えるには `set`(コマンド)[https://community.bistudio.com/wiki/set]を用いる.
+```
+_array = [10, 20, 30, 40];
+_array set [0, 100];
+_array; // [100, 20, 30, 40]
 ```
 
 単なる変数のコピーでは配列をコピーすることはできない. 配列は常に参照渡しである. 配列をコピーするには 単項演算子`+`を用いる. 
