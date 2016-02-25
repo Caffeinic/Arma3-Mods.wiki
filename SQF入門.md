@@ -320,6 +320,33 @@ reverse _array;
 _array; // [40, 30, 20, 10];
 ```
 
+## クロージャ
+SQFはローカル変数のキャプチャ機能を持たないので, クロージャの実現が難しい.
+無理やり実現するなら以下のようになる. 配列の参照渡しを利用して変数を保持している.
+```
+// クロージャを作成する関数
+make = {
+	[[0], {
+		private ["_env", "_v"];
+		_env = _this select 0;
+		_v = (_env select 0) + 1;
+		_env set [0, _v];
+		_v;
+	}];
+};
+
+// クロージャを呼び出す関数
+delegate = {
+	[_this select 0] call (_this select 1);
+};
+
+_closure = call make; // クロージャを作成
+_closure call delegate; // 1
+_closure call delegate; // 2
+_closure call delegate; // 3
+
+```
+
 ------
 ~~筆者が力尽きました.~~
 
