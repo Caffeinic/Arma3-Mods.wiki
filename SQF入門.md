@@ -259,7 +259,7 @@ _array select 2; // 30
 _array select 3; // 40
 ```
 
-配列の要素を書き換えるには `set`(コマンド)[https://community.bistudio.com/wiki/set]を用いる.
+配列の要素を書き換えるには `set`[コマンド](https://community.bistudio.com/wiki/set)を用いる.
 ```
 _array = [10, 20, 30, 40];
 _array set [0, 100];
