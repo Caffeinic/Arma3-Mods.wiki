@@ -346,10 +346,10 @@ delegate = {
     (_this select 0) call (_this select 1);
 };
 
-_closure = call make; // クロージャを作成
-_closure call delegate; // 1
-_closure call delegate; // 2
-_closure call delegate; // 3
+closure = call make; // クロージャを作成
+closure call delegate; // 1
+closure call delegate; // 2
+closure call delegate; // 3
 
 ```
 
@@ -373,11 +373,11 @@ delegate = {
 	[_closure select 0, _argument] call (_closure select 1);
 };
 
-_closure = call make;
-[_closure, 0] call delegate; // 1
-[_closure, 0] call delegate; // 2
-[_closure, 1] call delegate; // 4
-[_closure, -1] call delegate; // 4
+closure = call make;
+[closure, 0] call delegate; // 1
+[closure, 0] call delegate; // 2
+[closure, 1] call delegate; // 4
+[closure, -1] call delegate; // 4
 
 ```
 
