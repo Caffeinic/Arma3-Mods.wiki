@@ -327,8 +327,10 @@ SQFはローカル変数のキャプチャ機能を持たないので, クロー
 // クロージャを作成する関数
 make = {
     [[0], {
-        _this set [0, (_this select 0) + 1];
-        _this;
+        private "_v";
+        _v = (_this select 0) + 1;
+        _this set [0, _v];
+        _v;
     }];
 };
 
@@ -348,7 +350,7 @@ _closure call delegate; // 3
 ```
 make = {
     [[0], {
-        private ["_env", "_v", "_arg"];
+        private ["_env", "_arg", "_v"];
         _env = _this select 0;
         _arg = _this select 1;
         _v = (_env select 0) + 1 + _arg;
