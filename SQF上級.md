@@ -148,9 +148,10 @@ dynamic_invoke = {
 	
 	_class = _object select OBJECT_INDEX_CLASS;
 	_method = _class call _class_traverse;
-	([_object] + _arguments) call _method;
+	if (!isNil "_method") then {
+		([_object] + _arguments) call _method;
+	};
 };
-
 
 #undef CLASS_INDEX_META
 #undef CLASS_INDEX_BASES
