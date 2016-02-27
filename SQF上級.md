@@ -133,21 +133,22 @@ dynamic_invoke = {
 	_arguments = _this select [2, 100];
 	
 	_class_traverse = {
-		private ["_methods", "_method", "_result"];
+		private ["_methods", "_method"];
 		_methods = _this select CLASS_INDEX_METHODS;
 		_method = [_methods, _name] call BIS_fnc_getFromPairs;
 		if (!isNil "_method") exitWith {
-			([_object] + _arguments) call _method;
+			_method;
 		};
 		
 		{ 
-			_result = _x call _class_traverse; 
-			if (!isNil "_result") exitWith { _result };
+			_method = _x call _class_traverse; 
+			if (!isNil "_method") exitWith { _method };
 		} forEach (_this select CLASS_INDEX_BASES);
 	};
 	
 	_class = _object select OBJECT_INDEX_CLASS;
-	_class call _class_traverse;
+	_method = _class call _class_traverse;
+	([_object] + _arguments) call _method;
 };
 
 
