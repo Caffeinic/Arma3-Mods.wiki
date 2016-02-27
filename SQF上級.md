@@ -56,7 +56,7 @@ instantiate = {
 	_object;
 };
 
-// オブジェクトのプロパティーを取得
+// オブジェクトのプロパティを取得
 property_get = {
 	params ["_object", "_key", "_default"];
 	private ["_properties", "_value"];
@@ -65,7 +65,7 @@ property_get = {
 	_value;
 };
 
-// オブジェクトのプロパティーを設定
+// オブジェクトのプロパティを設定
 property_set = {
 	params ["_object", "_key", "_value"];
 	private ["_properties"];
