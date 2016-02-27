@@ -204,6 +204,7 @@ Bird = [Animal] call class_make;
 // オーバライド
 Bird_cry = {
 	params ["_self"];
+	private ["_cry"];
 	_cry = [_self, "cry"] call property_get;
 	systemChat (format ["%1! %1! %1!", _cry]);
 };
