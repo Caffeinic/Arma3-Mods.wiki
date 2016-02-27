@@ -126,7 +126,7 @@ property_set = {
 	[_properties, _key, _value] call BIS_fnc_setToPairs;
 };
 
-// メソッドを呼び出す
+// メソッドを呼び出す. 多重継承には未対応.
 dynamic_invoke = {
 	params ["_object", "_name"];
 	private ["_arguments", "_class", "_class_traverse"];
