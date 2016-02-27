@@ -108,7 +108,7 @@ dynamic_invoke = {
 
 使用例
 ```
-// 基底クラス "動物"
+// 抽象クラス "動物"
 Animal = call class_make;
 
 // コンストラクタ
