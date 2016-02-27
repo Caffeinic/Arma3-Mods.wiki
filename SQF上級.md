@@ -76,7 +76,7 @@ class_make = {
 	
 	_classID = 0;
 	_meta = [_classID];
-	_baseClasses = if (isNil "_this") then { [] } else { +_this };
+	_baseClasses = +_this;
 	_methods = [];
 	_init = { };
 	_class = [_meta, _baseClasses, _init, _methods];
@@ -142,7 +142,7 @@ dynamic_invoke = {
 		
 		{ 
 			_method = _x call _class_traverse; 
-			if (!isNil "_method") exitWith { _method };
+			if (!isNil "_method") exitWith { _method; };
 		} forEach (_this select CLASS_INDEX_BASES);
 	};
 	
@@ -163,7 +163,7 @@ dynamic_invoke = {
 使用例
 ```
 // 抽象クラス "動物"
-Animal = call class_make;
+Animal = [] call class_make;
 
 // コンストラクタ
 Animal_init = {
