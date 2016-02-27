@@ -174,6 +174,7 @@ Animal_init = {
 // 動物が"鳴く"メソッド
 Animal_cry = {
 	params ["_self"];
+	private ["_cry"];
 	_cry = [_self, "cry"] call property_get;
 	systemChat (format ["%1!", _cry]);
 };
