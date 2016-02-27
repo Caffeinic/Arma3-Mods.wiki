@@ -148,7 +148,7 @@ dynamic_invoke = {
 	
 	_class = _object select OBJECT_INDEX_CLASS;
 	_method = _class call _class_traverse;
-	if (isNil "_method") exitWith { nil; }
+	if (isNil "_method") exitWith { nil; };
 	([_object] + _arguments) call _method;
 };
 
