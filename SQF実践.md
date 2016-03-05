@@ -26,14 +26,19 @@ argument spawn {
 ## プレイヤの取得
 `player`コマンドを用いると, オブジェクト(Object)という特別な型の値としてプレイヤを取得できる. 
 
-例えばプレイヤを頭上10mに移動してみよう. 
+例えばプレイヤを頭上300mに移動してみる.
 
 `modelToWorld`コマンドで相対位置を取得し, `setPos`コマンドで指定の位置に移動させる.
-以下がそのスクリプトである. Debug Consoleに貼り付けて実行させると良い.
+以下がそのスクリプトである. 
 
 ```
 _p = player; /* プレイヤを変数に割り当てる */
-_relativePos = [0, 0, 10]; /* [X, Y, Z]の形式で相対座標を指定する. Zは垂直軸である */
+_relativePos = [0, 0, 300]; /* [X, Y, Z]の形式で相対座標を指定する. Zは垂直軸である */
 _targetPos = _p modelToWorld _relativePos; /* プレイヤの位置を取得する */
 _p setPos _targetPos; /* プレイヤを移動させる */
+```
+
+省略してこのように書ける. Debug Consoleに貼り付けて実行させると良い.
+```
+player  setPos (player modelToWorld [0, 0, 300]);
 ```
