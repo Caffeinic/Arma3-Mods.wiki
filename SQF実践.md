@@ -79,3 +79,27 @@ cutText ["whats up", "BLACK OUT", 3];
 	camDestroy _camera;
 };
 ```
+
+少し変更を加えるとカメラをスムーズに移動しながら撮影できる.
+最初の`camCommit`コマンドでカメラの初期位置を設定する.
+さらに`camSetRelPos`コマンドで目的座標を指定したあと, 
+`camCommit`コマンドの引数にカメラの移動秒数を与え実行する.
+
+```
+0 spawn {
+	_camera = "camera" camCreate [0,0,0];
+	_camera cameraEffect ["internal", "back"];
+	_camera camSetFOV 0.700;
+	_camera camSetTarget player;
+	_camera camSetRelPos [10, 10, 30];
+	_camera camCommit 0;
+
+	_camera camSetRelPos [1, 1, 5];
+	_camera camCommit 5;
+	sleep 5;
+	
+	_camera cameraEffect ["terminate","back"];
+	camDestroy _camera;
+};
+```
+
