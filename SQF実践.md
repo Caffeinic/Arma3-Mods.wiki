@@ -58,3 +58,24 @@ cutText ["", "BLACK IN", 3];
 ```
 cutText ["whats up", "BLACK OUT", 3];
 ```
+
+## カメラ
+
+以下のスクリプトを実行するとシネマモードに移行し
+プレイヤを頭上からカメラが撮影する. 5秒経つと終了する.
+
+```
+0 spawn {
+	_camera = "camera" camCreate [0,0,0];
+	_camera cameraEffect ["internal", "back"];
+	_camera camSetFOV 0.700;
+	_camera camSetTarget player;
+	_camera camSetRelPos [1, 1, 5];
+	_camera camCommit 0;
+	
+	sleep 5;
+	
+	_camera cameraEffect ["terminate","back"];
+	camDestroy _camera;
+};
+```
