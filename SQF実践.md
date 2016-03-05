@@ -32,13 +32,29 @@ argument spawn {
 以下がそのスクリプトである. 
 
 ```
-_p = player; /* プレイヤを変数に割り当てる */
-_relativePos = [0, 0, 300]; /* [X, Y, Z]の形式で相対座標を指定する. Zは垂直軸である */
-_targetPos = _p modelToWorld _relativePos; /* プレイヤの位置を取得する */
-_p setPos _targetPos; /* プレイヤを移動させる */
+_p = player; //プレイヤを変数に割り当てる
+_relativePos = [0, 0, 300]; // [X, Y, Z]の形式で相対座標を指定する. Zは垂直軸である
+_targetPos = _p modelToWorld _relativePos; // プレイヤの位置を取得する
+_p setPos _targetPos; // プレイヤを移動させる
 ```
 
 省略してこのように書ける. Debug Consoleに貼り付けて実行させると良い.
 ```
 player  setPos (player modelToWorld [0, 0, 300]);
+```
+
+## フェードイン・アウト
+画面を黒に3秒かけてフェードアウトする.
+```
+cutText ["", "BLACK OUT", 3];
+```
+
+3秒かけてフェードインする. 元の画面に戻る.
+```
+cutText ["", "BLACK IN", 3];
+```
+
+文字も表示可能. 詳しい仕様は[本家](https://community.bistudio.com/wiki/cutText)を参照.
+```
+cutText ["whats up", "BLACK OUT", 3];
 ```
