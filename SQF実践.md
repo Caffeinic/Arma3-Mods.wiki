@@ -103,3 +103,24 @@ cutText ["whats up", "BLACK OUT", 3];
 };
 ```
 
+## イベントハンドラ
+何かかが起きたときにある処理を行いたいときがある. その場合[イベントハンドラ](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers)を用いる.
+
+`対象 addEventHandler [種類, ブロック]`といった具合でイベント処理を登録する.
+
+例えば以下のスクリプトはプレイヤが死んだときに`RIP!`と出力する.
+```
+player addEventHandler ["Killed", { hint "RIP!" }];
+```
+
+他の例として, インベントリを開いたときに `Open Sesame` と表示する.
+```
+player addEventHandler ["InventoryOpened", { hint "Open Sesame" }];
+```
+
+対象はプレイヤである必要はない. イベントの種類によって対象は異なる. 
+`Killed`イベントは兵士や市民などの人間, さらに乗り物を対象にできる.
+特にARMAでは人間や乗り物をユニット(Unit)と呼ぶ.
+
+他にもリロードした時(Reload)やダメージを受けたとき(Hit)など[様々ある](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers).
+
