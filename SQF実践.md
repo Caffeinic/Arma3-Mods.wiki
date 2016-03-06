@@ -122,5 +122,5 @@ player addEventHandler ["InventoryOpened", { hint "Open Sesame" }];
 `Killed`イベントは兵士や市民などの人間, さらに乗り物を対象にできる.
 特にARMAでは人間や乗り物をユニット(Unit)と呼ぶ.
 
-他にもリロードした時(Reload)やダメージを受けたとき(Hit)など[様々ある](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers).
+他にもリロードしたとき(Reload)やダメージを受けたとき(Hit)など[様々ある](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers).
 
